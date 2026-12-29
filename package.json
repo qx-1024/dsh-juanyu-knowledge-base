@@ -1,0 +1,94 @@
+{
+  "name": "dsh-juanyu-knowledge-base",
+  "version": "0.1.0",
+  "private": true,
+  "description": "卷屿——在 DSH 主面板中浏览、预览和编辑你的本地知识库，带增强 Markdown、全文搜索和知识星图。",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "qx-1024",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qx-1024/dsh-juanyu-knowledge-base.git"
+  },
+  "homepage": "https://github.com/qx-1024/dsh-juanyu-knowledge-base#readme",
+  "bugs": {
+    "url": "https://github.com/qx-1024/dsh-juanyu-knowledge-base/issues"
+  },
+  "keywords": ["dsh-plugin", "knowledge-base", "markdown", "notes"],
+  "type": "module",
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "search-index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "demo-vault",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ],
+  "icon": "./icon.svg",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-session"
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "check": "node scripts/check.mjs",
+    "bench:graph": "node scripts/bench-graph.mjs"
+  },
+  "devDependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-cpp": "^6.0.3",
+    "@codemirror/lang-css": "^6.3.1",
+    "@codemirror/lang-html": "^6.4.12",
+    "@codemirror/lang-java": "^6.0.3",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/lang-markdown": "^6.5.3",
+    "@codemirror/lang-php": "^6.0.2",
+    "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/lang-rust": "^6.0.2",
+    "@codemirror/lang-sql": "^6.10.0",
+    "@codemirror/lang-xml": "^6.1.0",
+    "@codemirror/lang-yaml": "^6.1.4",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/legacy-modes": "^6.5.5",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "@lezer/highlight": "^1.2.5",
+    "dompurify": "^3.5.2",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.2",
+    "highlight.js": "^11.13.0",
+    "markdown-it": "^15.2.2",
+    "markdown-it-task-lists": "^2.1.1",
+    "mermaid": "^13.0.0",
+    "pdfjs-dist": "^6.5.438"
+  }
+}

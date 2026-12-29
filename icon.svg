@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="卷屿">
+  <defs>
+    <linearGradient id="kb-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B3150"/>
+      <stop offset="0.55" stop-color="#111F34"/>
+      <stop offset="1" stop-color="#0A1424"/>
+    </linearGradient>
+    <radialGradient id="kb-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#E9B65F" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#E9B65F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="kb-page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF3E0" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#FBF3E0" stop-opacity="0.07"/>
+    </linearGradient>
+    <linearGradient id="kb-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE3A6"/>
+      <stop offset="1" stop-color="#E2A64B"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#kb-bg)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="#F6E7C8" stroke-opacity="0.14" stroke-width="1.5"/>
+  <circle cx="47" cy="17" r="23" fill="url(#kb-glow)"/>
+  <g fill="none" stroke="#F3E6CC" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9.5 19.8c7.2-1.7 13.4-1 19.3 3.4v26.2c-5.9-4.4-12.1-5.1-19.3-3.4z" fill="url(#kb-page)"/>
+    <path d="M54.5 19.8c-7.2-1.7-13.4-1-19.3 3.4v26.2c5.9-4.4 12.1-5.1 19.3-3.4z" fill="url(#kb-page)"/>
+    <path d="M32.2 23.2v26.2" stroke-opacity="0.8"/>
+    <path d="M15.5 28.2c3-.3 5.5.2 7.8 1.5M15.5 34c3-.3 5.5.2 7.8 1.5" stroke="#D8B989" stroke-width="1.4" stroke-opacity="0.72"/>
+  </g>
+  <path d="M46.8 10.6l1.95 5.65 5.65 1.95-5.65 1.95-1.95 5.65-1.95-5.65-5.65-1.95 5.65-1.95z" fill="url(#kb-gold)"/>
+  <circle cx="49.5" cy="43.5" r="1.35" fill="#FFE3A6" fill-opacity="0.9"/>
+  <circle cx="16" cy="18.5" r="0.9" fill="#FFE3A6" fill-opacity="0.65"/>
+</svg>
