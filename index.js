@@ -12,7 +12,7 @@ import { spawn } from 'node:child_process';
 import { SearchStore } from './search-index.js';
 
 export const name = 'knowledge-base';
-export const inject = ['connection'];
+export const inject = ['connection', 'webServer'];
 
 const PLUGIN_DIR = path.dirname(fileURLToPath(import.meta.url));
 const DEMO_ROOT = path.join(PLUGIN_DIR, 'demo-vault');

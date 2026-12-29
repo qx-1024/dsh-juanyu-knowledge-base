@@ -6,7 +6,7 @@
 
 文档始终保留在你的电脑上，文件树、预览、编辑、搜索和星图都在卷屿自己的面板里完成，不需要打开 DSH 右侧栏，也不会上传文档。
 
-当前版本：**0.1.0**。
+当前版本：**0.1.1**。
 
 ## 主要功能
 
@@ -25,7 +25,7 @@
 
 需要 DSH `0.4.0-rc.1` 或兼容版本。
 
-1. 打开 [GitHub Releases](https://github.com/qx-1024/dsh-juanyu-knowledge-base/releases)，下载 `dsh-juanyu-knowledge-base-0.1.0.tgz`。
+1. 打开 [GitHub Releases](https://github.com/qx-1024/dsh-juanyu-knowledge-base/releases)，下载 `dsh-juanyu-knowledge-base-0.1.1.tgz`。
 2. 将压缩包解压到一个固定的本地目录。
 3. 在 DSH 的插件管理中添加解压后的目录并启用卷屿，然后点击左侧栏的 **卷屿** 打开面板。
 

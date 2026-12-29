@@ -1,6 +1,6 @@
 {
   "name": "dsh-juanyu-knowledge-base",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "卷屿——在 DSH 主面板中浏览、预览和编辑你的本地知识库，带增强 Markdown、全文搜索和知识星图。",
   "license": "SEE LICENSE IN LICENSE",
@@ -13,7 +13,12 @@
   "bugs": {
     "url": "https://github.com/qx-1024/dsh-juanyu-knowledge-base/issues"
   },
-  "keywords": ["dsh-plugin", "knowledge-base", "markdown", "notes"],
+  "keywords": [
+    "dsh-plugin",
+    "knowledge-base",
+    "markdown",
+    "notes"
+  ],
   "type": "module",
   "engines": {
     "dsh": "^0.4.0-rc.1"

@@ -133,7 +133,7 @@ await (async function () {
 
 // 1. Package manifest and shipped files.
 const pkg = JSON.parse(read('package.json'));
-check(pkg.name === 'dsh-juanyu-knowledge-base' && pkg.version === '0.1.0' && pkg.private === true && pkg.license === 'SEE LICENSE IN LICENSE' && pkg.engines?.dsh === '^0.4.0-rc.1', 'package identity, private publish guard, license and DSH engine range');
+check(pkg.name === 'dsh-juanyu-knowledge-base' && pkg.version === '0.1.1' && pkg.private === true && pkg.license === 'SEE LICENSE IN LICENSE' && pkg.engines?.dsh === '^0.4.0-rc.1', 'package identity, private publish guard, license and DSH engine range');
 check(read('cordis.patch.yml').includes("name: 'dsh-juanyu-knowledge-base'"), 'Cordis patch uses the public package name');
 const licenseText = read('LICENSE');
 check(licenseText.includes('MIT + NO CLAUDE License (MITNC-1.0)') && licenseText.includes('NOTICE AND FLOW-DOWN') && licenseText.includes('NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS') && licenseText.includes('Copyright (c) 2026 卷屿 contributors'), 'MITNC-1.0 license text is shipped verbatim with the project copyright line');
@@ -503,7 +503,7 @@ check(guideText.includes('tags: [指南, 卷屿]') && guideText.includes('# 卷�
 
 // 4. Host RPC smoke test with a fake context.
 const host = await import(pathToFileURL(path.join(root, 'index.js')).href);
-check(typeof host.apply === 'function' && host.name === 'knowledge-base' && Array.isArray(host.inject) && host.inject.includes('connection'), 'host exports');
+check(typeof host.apply === 'function' && host.name === 'knowledge-base' && Array.isArray(host.inject) && host.inject.includes('connection') && host.inject.includes('webServer'), 'host exports (waits for WebServer before registering RPC routes)');
 let rpcHandler = null;
 let disposed = false;
 const effectDisposers = [];
