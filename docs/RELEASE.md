@@ -19,6 +19,7 @@
 - 2026-12-29 创建公开仓库 `qx-1024/dsh-juanyu-knowledge-base`，将 `plugin/` 作为独立仓库根目录；`main` 包含完整源码、`README.md`、`LICENSE`、`package.json` 与构建后的客户端。仓库主题：`deepseek-harness`、`dsh-plugin`、`knowledge-base`、`local-first`、`markdown`、`notes`。
 - 已发布 tag `v0.1.0`（提交 `f42d461a627a573308fe63cc4a70c837f6c5937f`）与 GitHub Release「卷屿 v0.1.0」；其公开正式 Release 与两个资产保留不动。
 - 发布 tag `v0.1.1` 与 GitHub Release「卷屿 v0.1.1」（公开正式版，非 draft、非 prerelease）；上传 `dsh-juanyu-knowledge-base-0.1.1.tgz` 与 `SHA256SUMS.txt`，下载核对 SHA-256 并记录校验文件摘要。压缩包大小与哈希以 `releases/SHA256SUMS.txt`、本地核对输出以及 GitHub 托管端摘要为准；本文件位于压缩包内，因此不内嵌会改变压缩包自身的哈希。
+- `.github/workflows/release.yml` 在推送 `v*` tag 时自动发布：用与本地相同的 Node 24.22.2 从 tag 源码执行 `npm pack`，比对工作流中记录的预期 tgz SHA-256 后，用仓库内置 `GITHUB_TOKEN` 创建正式 Release 并上传 tgz 与 `SHA256SUMS.txt`；不需要额外 secret。若 Release 已存在，则覆盖上传两个资产（用于重跑工作流）。
 - 0.1.1 资产直链（目录 `tarball` 用此固定 tag 地址）：<https://github.com/qx-1024/dsh-juanyu-knowledge-base/releases/download/v0.1.1/dsh-juanyu-knowledge-base-0.1.1.tgz>
 - `README.md`（仓库根与 `plugin/` 相同）为纯使用者文档；包内 `docs/` 收录维护说明。发布包包含预构建 `index.js`、`search-index.js`、`client.js` 与运行所需文件，不需要用户安装依赖或构建。
 - 清理了品牌与首次使用流程：显示名「卷屿 / Juanyu」，不预置真实知识库、不写默认路径；首次使用通过系统文件夹选择器配置实际库。
@@ -65,7 +66,7 @@ Remove-Item -Recurse -Force .npm-cache
 
 ## 5. GitHub Release
 
-发布流程：确认构建与自检通过，提交源码并推送到 `main`；创建新 tag（如 `v0.1.1`）与正式 Release；上传 tgz 与 `SHA256SUMS.txt`；通过 GitHub Release 资产接口下载核对压缩包、校验文件以及托管端 SHA-256 摘要；保留旧版本资产。以下载结果与 GitHub 端摘要为准，不以网页下载是否成功判断发布结果。
+发布流程：确认构建与自检通过，更新本说明与 `.github/workflows/release.yml` 中的预期 tgz SHA-256，提交源码并推送到 `main`；创建新 tag（如 `v0.1.1`）并推送，GitHub Actions 会按上面的工作流创建正式 Release、上传 tgz 与 `SHA256SUMS.txt`；随后通过 GitHub Release 资产接口下载核对压缩包、校验文件以及托管端 SHA-256 摘要；保留旧版本资产。若 Actions 不可用或工作流失败，则改用本地预构建包手动创建 Release 并完成同样的下载核对。以下载结果与 GitHub 端摘要为准，不以网页下载是否成功判断发布结果。
 
 使用带版本号的资产名时，目录的 `tarball` 固定到该 tag：
 
@@ -112,6 +113,6 @@ PR 流程：fork `awesome-dsh-plugin` → 新建分支 → 只添加上述 YAML 
 - 本机 0.1.1 构建与自检：`client.js` 12,741,523 字节，`node scripts/check.mjs` **488 passed, 0 failed**；新增 WebServer 注入回归断言通过。
 - 0.1.1 热修复验证：重载后 Host 状态 active；未认证访问知识库 RPC 路径返回 401 而非 405。
 - 历史 0.1.0：构建与自检、首次未配置提示、系统文件夹选择器选取/取消、内置指南与实际库切换等界面回归通过。
-- 发布验证：tag 与 Release 已创建，资产通过 GitHub Release 接口下载并核对大小、SHA-256 与校验文件；本地 `main` 与 GitHub 同步。具体通过记录见本次发布提交或 Release 说明。
+- 发布验证：tag 与 Release 已创建，资产通过 GitHub Release 接口下载并核对大小、SHA-256 与校验文件；本地 `main` 与 GitHub 同步。0.1.1 的发布与验证由 tag 触发的 `.github/workflows/release.yml` 完成，运行记录见 GitHub Actions，资产摘要以 Release 托管端为准。
 - 已准备：目录仓库 fork 与单文件分支，等待「仓库创建满 1 天」和许可确认后再打开 PR。
 - 未执行：dsh-market / awesome-dsh-plugin 目录 PR（尚未提交，当前不是“已上架”）、发布 npm（本插件不使用 npm 分发）、截图或市场位图图标。

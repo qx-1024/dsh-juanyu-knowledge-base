@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      EXPECTED_TARBALL_SHA256: e4db07c6d0ebb7674933362c614d34a67932827a2d03d0e01241e73641211bfa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.22.2"
+      - name: Build release assets
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          npm pack --pack-destination dist
+          (cd dist && sha256sum dsh-juanyu-knowledge-base-*.tgz > SHA256SUMS.txt && cat SHA256SUMS.txt)
+      - name: Verify package checksum
+        run: |
+          set -euo pipefail
+          actual="$(cut -d' ' -f1 dist/SHA256SUMS.txt)"
+          test "$actual" = "$EXPECTED_TARBALL_SHA256"
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/dsh-juanyu-knowledge-base-*.tgz dist/SHA256SUMS.txt --clobber
+          else
+            gh release create "$TAG" dist/dsh-juanyu-knowledge-base-*.tgz dist/SHA256SUMS.txt \
+              --title "卷屿 $TAG" \
+              --notes "0.1.1 热修复：等待 WebServer 就绪后再注册 RPC 路由，避免插件加载失败与 405。下载后用 SHA256SUMS.txt 校验压缩包。"
+          fi
