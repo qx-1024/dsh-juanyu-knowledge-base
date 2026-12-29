@@ -69,7 +69,7 @@ https://github.com/<owner>/<repo>/releases/download/v0.1.0/dsh-juanyu-knowledge-
 
 ## 5. 向 dsh-market 提交目录条目
 
-**状态：待提交。** 仓库创建时间尚未满 1 天，尚未 fork、尚未创建 PR；满足时间门槛后再提交。
+**状态：已准备，尚未创建 PR。** 仓库创建时间尚未满 1 天，所以未提前触发自动检查。已 fork `awesome-dsh-plugin` 到 `qx-1024/awesome-dsh-plugin`，并在分支 `entry/qx-1024-dsh-juanyu-knowledge-base` 提交了单个目录条目文件（提交 `e9b3ad334a222028700620f518d58452d65c2e32`，基线 `2d0bd1636fa9ca71dff1e5b6128cb30778cbc65c`）。满足时间门槛后打开 PR：<https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/compare/main...qx-1024:awesome-dsh-plugin:entry/qx-1024-dsh-juanyu-knowledge-base?expand=1>；若上游之后前进导致冲突，先把上游最新 `main` 合入或 rebase 到该分支，再确认 PR 只新增这个 YAML。
 
 插件代码/发布包不提交到 dsh-market 主仓库。dsh-market 使用 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 目录；给它发一个 PR，添加单个 YAML 条目。
 
@@ -104,4 +104,5 @@ PR 流程：fork `awesome-dsh-plugin` → 新建分支 → 只添加上述 YAML 
 - 本机 0.1.0 构建与自检：`client.js` 12,741,523 字节，`node scripts/check.mjs` 488 passed, 0 failed。
 - 本机实际界面回归：首次未配置实际库的提示、系统文件夹选择器选取/取消、内置指南与实际库切换、清空实际库配置后提示恢复，均通过。
 - 发布验证：仓库 `main`、tag `v0.1.0`、Release 资产（下载内容、资产摘要与 `SHA256SUMS.txt` 一致性）已核对；本地 `main` 与 GitHub 同步。
-- 未执行：dsh-market / awesome-dsh-plugin 目录 PR（等待仓库满 1 天并确认许可）、发布 npm（本插件不使用 npm 分发）、截图或市场位图图标。
+- 已准备：目录仓库 fork 与单文件分支，等待「仓库创建满 1 天」和许可确认后再打开 PR。
+- 未执行：dsh-market / awesome-dsh-plugin 目录 PR（尚未提交，当前不是“已上架”）、发布 npm（本插件不使用 npm 分发）、截图或市场位图图标。
