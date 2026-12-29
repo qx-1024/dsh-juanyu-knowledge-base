@@ -1,39 +1,32 @@
 # 卷屿发布说明：无 npm 的 GitHub Release + dsh-market
 
-这份说明对应包 `dsh-juanyu-knowledge-base@0.1.0`。卷屿可以不上架 npm：把预构建 tgz 挂在 GitHub Release，再向 dsh-market 的目录仓库提交一个条目即可。本机已经准备好发布包；外部的建仓库、发布 Release、提交 PR 仍需在获得真实仓库地址并得到授权后执行。
+这份说明对应包 `dsh-juanyu-knowledge-base@0.1.0`。卷屿不通过 npm 分发：预构建 tgz 挂在 GitHub Release，再向 dsh-market 的目录仓库提交一个条目。
 
-依据与入口：
+- 仓库：<https://github.com/qx-1024/dsh-juanyu-knowledge-base>
+- 发布页：<https://github.com/qx-1024/dsh-juanyu-knowledge-base/releases/tag/v0.1.0>
+- 依据：[dsh-market：发布插件指南](https://dshmarket.com/zh/guides/publish-a-plugin/)（页面更新于 2026-12-11）、[awesome-dsh-plugin：contributing.md](https://raw.githubusercontent.com/awesome-dsh-plugin/awesome-dsh-plugin/main/contributing.md)、[awesome-dsh-plugin 仓库](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)。
 
-- [dsh-market：发布插件指南](https://dshmarket.com/zh/guides/publish-a-plugin/)（页面更新于 2026-12-11）
-- [awesome-dsh-plugin：contributing.md](https://raw.githubusercontent.com/awesome-dsh-plugin/awesome-dsh-plugin/main/contributing.md)
-- [awesome-dsh-plugin 仓库](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)
+## 1. 已完成的内容
 
-## 1. 本机已经完成的内容
+- 2026-12-29 创建公开仓库 `qx-1024/dsh-juanyu-knowledge-base`，将 `plugin/` 作为独立仓库根目录；`main` 包含完整源码、`README.md`、`LICENSE`、`package.json` 与构建后的客户端。仓库主题：`deepseek-harness`、`dsh-plugin`、`knowledge-base`、`local-first`、`markdown`、`notes`。
+- 发布 tag `v0.1.0`（提交 `f42d461a627a573308fe63cc4a70c837f6c5937f`）和 GitHub Release「卷屿 v0.1.0」。Release 为公开正式版，非 draft、非 prerelease。
+- 上传两个 Release 资产并下载核对：`dsh-juanyu-knowledge-base-0.1.0.tgz` 与 `SHA256SUMS.txt`。压缩包的大小与 SHA-256 以 `releases/SHA256SUMS.txt`、GitHub Release 资产摘要以及本地发布目录的校验文件为准。
+- 资产直链（`tarball` 用此固定 tag 地址）：<https://github.com/qx-1024/dsh-juanyu-knowledge-base/releases/download/v0.1.0/dsh-juanyu-knowledge-base-0.1.0.tgz>
+- `README.md`（仓库根与 `plugin/` 相同）为纯使用者文档；包内 `docs/` 收录维护说明。发布包包含预构建 `index.js`、`search-index.js`、`client.js` 与运行所需文件，不需要用户安装依赖或构建。
+- 清理了品牌与首次使用流程：显示名「卷屿 / Juanyu」，不预置真实知识库、不写默认路径；首次使用通过系统文件夹选择器配置实际库。
+- `node --check client.js`、`node --check index.js`、`node --check scripts/check.mjs` 均通过；`node scripts/check.mjs` 为 **488 passed, 0 failed**（`client.js` 12,741,523 字节、`index.js` 132,103 字节，构建时的数值）。
+- `package.json` 已声明 `author`、`repository`、`homepage`、`bugs`、`keywords`、`dsh.bundle.patch`、`dsh.client`、`exports`、`engines.dsh: ^0.4.0-rc.1` 与 `files` 白名单；`private: true` 防止误发 npm，不阻止 GitHub Release 的 tgz 分发。
 
-- 构建并校验了可独立运行的 Host `index.js`、SQLite 索引模块 `search-index.js` 和预构建的客户端 `client.js`；用户安装发布包时不需要 Node.js 构建步骤。
-- 清理了品牌与首次使用流程：包名 `dsh-juanyu-knowledge-base`，显示名「卷屿 / Juanyu」，不预置真实知识库、不写默认路径；首次使用通过系统文件夹选择器配置实际库。
-- `node --check client.js`、`node --check index.js`、`node --check scripts/check.mjs` 均通过；`node scripts/check.mjs` 为 **488 passed, 0 failed**。
-- 生成发布包 `../releases/dsh-juanyu-knowledge-base-0.1.0.tgz` 及同目录的 `SHA256SUMS.txt`。tgz 中包含 `LICENSE`、`README.md`、`index.js`、`search-index.js`、`client.js`、`cordis.patch.yml`、`icon.svg`、`locale/`、`demo-vault/`、`docs/`；不包含 `src/`、`scripts/`、`node_modules/` 或测试缓存。
-- `package.json` 已声明 `dsh.bundle.patch`、`dsh.client`、`exports`、`engines.dsh: ^0.4.0-rc.1` 与 `files` 白名单；`private: true` 防止误发 npm，不阻止 GitHub Release 的 tgz 分发。
+## 2. 上架前确认项
 
-> `../releases/` 是相对 `knowledge-base/plugin/` 的路径，即项目根下的 `knowledge-base/releases/`。
-
-## 2. 上架前需要确认或补齐
-
-- [ ] **真实仓库地址**：目前没有公开 GitHub 仓库，`package.json` 也没有 `repository` 字段。创建仓库后，把真实地址填入 `repository`，重新构建并打包。不要使用虚假或占位的仓库地址提交。
-- [ ] **仓库形态**：推荐把 `knowledge-base/plugin/` 作为独立仓库根目录（`package.json` 位于仓库根）。这样目录 `url` 为 `https://github.com/<owner>/<repo>`，条目文件名是 `data/plugins/<owner>__<repo>.yml`。如果必须做 monorepo，按目录指南把 `url` 指向子目录，`name` 用 `owner/repo#<subname>`，并采用对应的条目文件名。
-- [ ] **仓库活跃度与主题**：目录 CI 检查仓库公开可用、创建至少 1 天且持续维护；给仓库添加 `dsh-plugin` topic。仓库根 README 应与本插件一致。
-- [ ] **许可证确认**：`LICENSE` 是自定义的 MIT + NO CLAUDE License（MITNC-1.0），带使用方限制，**不是 OSI 标准开源许可**。本机没有改动它；提交前请确认 dsh-market 和维护者接受该许可。如果必须换成标准 OSI 许可，需要你明确决定，并同步更新 `package.json` 的 `license`、`LICENSE`、README 和发布包。
-- [ ] **截图（可选）**：可以在 `package.json` 同级添加 `screenshots.json`（1–8 项，路径相对、不能越出仓库目录，或 GitHub HTTPS 链接），并在仓库内放真实截图；未提供时市场会尝试从 README 取图。当前没有添加截图或截图清单，不要声明不存在的图片。
-- [ ] **目录图标（可选）**：目录条目的 `icon` 只接受 GitHub 托管的位图（PNG/JPEG/WebP）HTTPS 地址，不接受 SVG 或第三方图床。插件自身已有的 `icon.svg` 用于 DSH 界面，不需要因此改成位图；如要展示市场图标，另上传 PNG 并填写其 URL。
-- [ ] **描述核对**：市场要求 `description.en` 是一行英文、以句号结尾、只陈述已实现功能；不要加入“最好的”“全能”等营销语，也不要描述未实现的能力。
-
-补齐仓库信息时，在 `package.json` 加入类似字段（替换为实际地址）：
-
-```json
-"repository": { "type": "git", "url": "https://github.com/<owner>/<repo>.git" },
-"homepage": "https://github.com/<owner>/<repo>#readme"
-```
+- [x] **真实仓库地址**：`package.json` 已填入 `https://github.com/qx-1024/dsh-juanyu-knowledge-base.git`、主页与 issue 地址；包已重新打包。
+- [x] **仓库形态**：`plugin/` 是独立仓库根目录，`package.json` 位于根，目录条目的 `url` 为 `https://github.com/qx-1024/dsh-juanyu-knowledge-base`，文件名 `data/plugins/qx-1024__dsh-juanyu-knowledge-base.yml`。
+- [x] **仓库主题与说明**：已添加 `dsh-plugin` 主题与准确描述；仓库公开可读。
+- [ ] **仓库创建满 1 天**：GitHub 返回的创建时间为 `2026-12-29T03:31:44Z`，即北京时间 2026-12-29 11:31:44；目录 CI 的 1 天门槛最早到 `2026-12-30T03:31:44Z`（北京时间 2026-12-30 11:31:44）。到此前不要提交目录 PR。
+- [ ] **许可证确认**：`LICENSE` 是自定义的 MIT + NO CLAUDE License（MITNC-1.0），带使用方限制，**不是 OSI 标准开源许可**。本机没有改动它。提交目录 PR 前请确认 dsh-market / awesome-dsh-plugin 接受该许可；若必须换成标准 OSI 许可，需要维护者明确决定，并同步更新 `package.json`、`LICENSE`、README 和发布包。
+- [ ] **截图（可选）**：未提供 `screenshots.json` 与真实截图；未声明不存在的图片。
+- [ ] **目录图标（可选）**：`icon.svg` 用于 DSH 界面。目录条目的 `icon` 只接受 GitHub 托管的 PNG/JPEG/WebP 位图；本版未上传位图，由市场回退头像。
+- [x] **描述核对**：目录条目的 `description.en` 为单行、句号结尾、只陈述已实现功能；中文描述见下方 YAML。
 
 ## 3. 构建、校验和打包
 
@@ -60,44 +53,43 @@ Remove-Item -Recurse -Force .npm-cache
 
 本地更新版本时，先修改版本号并同步 `package-lock.json`（例如 `npm version 0.2.0 --no-git-tag-version`），再完成上述构建、自检和打包。发布包的文件名会自动使用新版本号。`pack-preview.json`、`.npm-cache` 等只作本地检查，不要提交到仓库或上传。
 
-已验证发布包不应包含开发目录和依赖缓存：解压后可看到 `package/` 下的预构建 JS、文档和内置指南；它不依赖 `node_modules` 运行。不要把本机整个工作区或 `node_modules/` 上传到 GitHub。
+发布包解压后为 `package/` 下的预构建 JS、文档和内置指南；它不依赖 `node_modules` 运行。不要把本机整个工作区或 `node_modules/` 上传到 GitHub。
 
-## 4. 创建 GitHub Release
+## 4. GitHub Release
 
-1. 提交源码并推送真实仓库，确认仓库根有 `package.json`、`cordis.patch.yml`、`README.md`、`LICENSE` 与构建后的 `client.js`。仓库需公开，添加 `dsh-plugin` topic，并等待满足“至少创建 1 天”的目录 CI 要求。
-2. 创建 tag `v0.1.0` 与同名 GitHub Release。
-3. 把 `dsh-juanyu-knowledge-base-0.1.0.tgz` 和 `SHA256SUMS.txt` 作为 Release 资产上传。不要上传整个 `plugin/` 开发目录。
-4. 在未登录浏览器的隐身窗口检查资产直链可下载，并且哈希一致。使用带版本号的资产名时，目录的 `tarball` 应固定到该 tag：
+已完成：提交源码并推送到 `main`；创建 tag `v0.1.0` 与正式 Release「卷屿 v0.1.0」；上传 tgz 与 `SHA256SUMS.txt`。已通过 GitHub Release 资产接口下载核对：压缩包与 `SHA256SUMS.txt` 的 SHA-256 一致，校验文件本身可下载；Release 公开且两项资产状态为 `uploaded`。网页匿名下载因本机对 github.com 的链路间歇重置未能用浏览器完成，以 GitHub 托管端摘要和资产接口下载核对为准。
+
+使用带版本号的资产名时，目录的 `tarball` 固定到该 tag：
 
 ```text
 https://github.com/<owner>/<repo>/releases/download/v0.1.0/dsh-juanyu-knowledge-base-0.1.0.tgz
 ```
 
-只有在资产名始终不带版本号（例如 `dsh-juanyu-knowledge-base.tgz`）时才使用 `.../releases/latest/download/<资产名>`；否则下一次发版会返回 404。卷屿当前使用带版本号的文件名，因此推荐上例的固定 tag URL。
+只有在资产名始终不带版本号时才使用 `.../releases/latest/download/<资产名>`。卷屿使用带版本号的文件名，因此目录使用上面的固定 tag URL。
 
 ## 5. 向 dsh-market 提交目录条目
 
-插件代码/发布包不需要提交到 dsh-market 主仓库。dsh-market 使用 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 目录；给它发一个 PR，添加单个 YAML 条目。目录同时用于 awesome-dsh-plugin.com、dsh-market 和官方 Discover。
+**状态：待提交。** 仓库创建时间尚未满 1 天，尚未 fork、尚未创建 PR；满足时间门槛后再提交。
 
-在 `<owner>/<repo>` 是独立插件仓库时，创建 `data/plugins/<owner>__<repo>.yml`，内容如下（把占位符换成真实地址；不要写注释，也不要修改生成的总 README）：
+插件代码/发布包不提交到 dsh-market 主仓库。dsh-market 使用 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 目录；给它发一个 PR，添加单个 YAML 条目。
+
+文件 `data/plugins/qx-1024__dsh-juanyu-knowledge-base.yml`：
 
 ```yaml
-url: https://github.com/<owner>/<repo>
-name: <owner>/<repo>
+url: https://github.com/qx-1024/dsh-juanyu-knowledge-base
+name: qx-1024/dsh-juanyu-knowledge-base
 category: docs
 description:
   en: A local knowledge base plugin for DeepSeek Harness with a file tree, search, knowledge graph, and in-panel preview and editing.
   zh: 卷屿是 DeepSeek Harness 的本地知识库插件，提供文件树、搜索、知识星图，以及多格式文档的面板内预览与编辑。
-tarball: https://github.com/<owner>/<repo>/releases/download/v0.1.0/dsh-juanyu-knowledge-base-0.1.0.tgz
+tarball: https://github.com/qx-1024/dsh-juanyu-knowledge-base/releases/download/v0.1.0/dsh-juanyu-knowledge-base-0.1.0.tgz
 ```
 
-- `category` 使用合法值；卷屿的知识/文档管理属性应选 `docs`。
-- `description.en` 必须是一行、句号结尾；上面只描述已实现能力。按实际功能修改时保持同样克制。
-- `tarball` 必须指向 GitHub HTTPS 的 `.tgz` 资产，并实际存在。提交前在隐身窗口验证。
-- 条目文件名与 `url` 的 GitHub 仓库 slug 必须匹配（monorepo 的命名规则见第 2 节）。
-- CI 还会检查 `dsh.bundle.patch` 与 `cordis.patch.yml`（当前清单已具备）、许可证/仓库状态等；维护者会人工阅读仓库。不要把“已提交 PR”当成“已上架”，以合并与目录同步结果为准。
+- `category` 为 `docs`；`description.en` 一行、句号结尾，只描述已实现能力。
+- `tarball` 指向 GitHub Release 的 `.tgz` 直链，已验证可下载；`url` 的 slug 与条目文件名匹配。
+- 目录 CI 检查 `dsh.bundle.patch` 与 `cordis.patch.yml`（清单已具备）、仓库创建满 1 天等；维护者会人工阅读仓库。提交 PR 不等于已上架，以合并与目录同步结果为准。
 
-PR 流程：fork `awesome-dsh-plugin` → 新建分支 → 添加一个 YAML 文件 → 提交 PR。不要向 dsh-market 主仓库提交插件代码，不自动改生成 README，也不要在未经授权时创建仓库、Release 或 PR。
+PR 流程：fork `awesome-dsh-plugin` → 新建分支 → 只添加上述 YAML 文件 → 提交 PR。不要向 dsh-market 主仓库提交插件代码，不自动改生成 README。
 
 ## 6. 后续升级流程
 
@@ -109,6 +101,7 @@ PR 流程：fork `awesome-dsh-plugin` → 新建分支 → 添加一个 YAML 文
 
 ## 7. 验证记录与未做事项
 
-- 本机 0.1.0 的构建与自检：`client.js` 为 12,741,523 字节，`node scripts/check.mjs` 为 488 passed, 0 failed。
+- 本机 0.1.0 构建与自检：`client.js` 12,741,523 字节，`node scripts/check.mjs` 488 passed, 0 failed。
 - 本机实际界面回归：首次未配置实际库的提示、系统文件夹选择器选取/取消、内置指南与实际库切换、清空实际库配置后提示恢复，均通过。
-- 未执行：创建公开 GitHub 仓库、编辑 `package.json` 的 `repository`、上传 Release 资产、提 dsh-market PR、发布 npm、提供截图。这些依赖真实仓库信息和进一步授权；需要在完成后再改一次 `package.json` 并重新生成发布包。
+- 发布验证：仓库 `main`、tag `v0.1.0`、Release 资产（下载内容、资产摘要与 `SHA256SUMS.txt` 一致性）已核对；本地 `main` 与 GitHub 同步。
+- 未执行：dsh-market / awesome-dsh-plugin 目录 PR（等待仓库满 1 天并确认许可）、发布 npm（本插件不使用 npm 分发）、截图或市场位图图标。
