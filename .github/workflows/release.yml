@@ -12,7 +12,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     env:
-      EXPECTED_TARBALL_SHA256: e4db07c6d0ebb7674933362c614d34a67932827a2d03d0e01241e73641211bfa
+      EXPECTED_TARBALL_SHA256: bedb0992252f48c80991cbb9cd77149ec275d73e8378a2e80cea1da20680e8b4
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

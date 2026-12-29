@@ -54,11 +54,11 @@ npm pack --cache .npm-cache --pack-destination ../releases
 # 生成/更新校验文件（ASCII 文件名和哈希）
 $tgz = "../releases/dsh-juanyu-knowledge-base-0.1.1.tgz"
 $hash = (Get-FileHash $tgz -Algorithm SHA256).Hash.ToLower()
-"$hash  dsh-juanyu-knowledge-base-0.1.1.tgz" | Set-Content -Encoding ascii ../releases/SHA256SUMS.txt
+"$hash  dsh-juanyu-knowledge-base-0.1.1.tgz`n" | Set-Content -Encoding ascii -NoNewline ../releases/SHA256SUMS.txt
 Remove-Item -Recurse -Force .npm-cache
 ```
 
-在 Linux/macOS 安装包目录验证：`sha256sum -c SHA256SUMS.txt`。在 Windows 可执行 `Get-FileHash ..\releases\dsh-juanyu-knowledge-base-0.1.1.tgz -Algorithm SHA256`，对照 `SHA256SUMS.txt`。
+`SHA256SUMS.txt` 必须使用 LF 换行；上面的 `-NoNewline` 写法避免 Windows 写入 CRLF，使 GitHub 发布的校验文件与本地产物逐字节一致。在 Linux/macOS 安装包目录验证：`sha256sum -c SHA256SUMS.txt`。在 Windows 可执行 `Get-FileHash ..\releases\dsh-juanyu-knowledge-base-0.1.1.tgz -Algorithm SHA256`，对照 `SHA256SUMS.txt`。
 
 本地更新版本时，先修改版本号并同步 `package-lock.json`（例如 `npm version 0.1.1 --no-git-tag-version`），再完成上述构建、自检和打包。发布包的文件名会自动使用新版本号。`pack-preview.json`、`.npm-cache` 等只作本地检查，不要提交到仓库或上传。
 
